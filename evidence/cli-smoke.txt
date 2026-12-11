@@ -1,0 +1,28 @@
+임시 Git 저장소에서 CLI를 실제 실행한 결과. 합성 변경만 사용했으며 외부 API 호출은 0회입니다.
+
+$ python main.py commit --send (깨끗한 저장소)
+변경 없음. AI API 호출 0회.
+AI API 호출 시도: 0회
+Exit code: 0
+
+$ python main.py pr (전송 전 확인)
+전송 전 확인용 자료 (API 호출 0회):
+{
+  "changed": true,
+  "files": "demo.txt",
+  "diff": "diff --git a/demo.txt b/demo.txt\nindex e5d1207..4119bcc 100644\n--- a/demo.txt\n+++ b/demo.txt\n@@ -1 +1,2 @@\n Getting started\n+Practice contact: [REDACTED EMAIL]",
+  "limited": false,
+  "file_count": 1,
+  "line_count": 7
+}
+외부 공유가 허용된 내용인지 확인한 뒤 --send로 실행하세요.
+AI API 호출 시도: 0회
+Exit code: 0
+
+$ python main.py commit --send (인증 키 미설정)
+
+오류: AI_API_KEY 환경변수를 설정해주세요.
+AI API 호출 시도: 0회
+Exit code: 1
+
+검사 후 파일 변경 상태와 기존 커밋(HEAD)이 동일함을 확인했습니다.
