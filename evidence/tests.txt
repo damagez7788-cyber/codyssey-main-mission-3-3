@@ -1,0 +1,14 @@
+test_gemini_rest_sends_schema_and_ignores_thought_parts (test_helper.HelperTests.test_gemini_rest_sends_schema_and_ignores_thought_parts) ... ok
+test_git_is_read_only_and_masks (test_helper.HelperTests.test_git_is_read_only_and_masks) ... ok
+test_max_two_calls_and_invalid_retry (test_helper.HelperTests.test_max_two_calls_and_invalid_retry) ... ok
+test_no_change_never_calls_api (test_helper.HelperTests.test_no_change_never_calls_api) ... ok
+test_redact (test_helper.HelperTests.test_redact) ... ok
+test_separate_commands_request_and_render_one_draft (test_helper.HelperTests.test_separate_commands_request_and_render_one_draft) ... ok
+test_validate_and_render (test_helper.HelperTests.test_validate_and_render) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.247s
+
+OK
+
+Exit code: 0
