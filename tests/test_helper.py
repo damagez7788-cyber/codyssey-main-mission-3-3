@@ -15,11 +15,7 @@ from main import main
 GOOD={'commit':{'title':'feat: 학습 안내 추가','body':'- 설명 문서 갱신'},'pr':{'title':'학습 안내 추가','why':['실행 절차 안내'],'what':['README 수정'],'how_to_test':['실행 명령 확인']}}
 class HelperTests(unittest.TestCase):
     def test_redact(self):
-        text='mail jun@example.com
-API_KEY = abcdef
-password: secret-value
-'+('sk-'+'x'*30)+'
-Authorization: Bearer abc.def.ghi'
+        text='mail jun@example.com\nAPI_KEY = abcdef\npassword: secret-value\n'+('sk-'+'x'*30)+'\nAuthorization: Bearer abc.def.ghi'
         output=redact(text)
         for value in ['jun@example.com','abcdef','secret-value','x'*30,'abc.def.ghi']:self.assertNotIn(value,output)
         self.assertTrue(sensitive_path('settings/.env.production'));self.assertTrue(sensitive_path('private.pem'));self.assertFalse(sensitive_path('main.py'))
@@ -34,13 +30,9 @@ Authorization: Bearer abc.def.ghi'
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)
             def g(*args):return subprocess.run(['git',*args],cwd=p,capture_output=True,check=True)
-            g('init');(p/'note.txt').write_text('before
-');(p/'.env').write_text('API_KEY=old
-');g('add','.')
+            g('init');(p/'note.txt').write_text('before\n');(p/'.env').write_text('API_KEY=old\n');g('add','.')
             g('-c','user.name=Test','-c','user.email=test@example.com','commit','-m','initial')
-            (p/'note.txt').write_text('after test@example.com
-');(p/'.env').write_text('API_KEY=top-secret
-')
+            (p/'note.txt').write_text('after test@example.com\n');(p/'.env').write_text('API_KEY=top-secret\n')
             before=g('status','--porcelain').stdout;head=g('rev-parse','HEAD').stdout;data=collect(p)
             self.assertNotIn('top-secret',json.dumps(data));self.assertNotIn('test@example.com',json.dumps(data));self.assertIn('after',data['diff'])
             self.assertEqual(g('status','--porcelain').stdout,before);self.assertEqual(g('rev-parse','HEAD').stdout,head)

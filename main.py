@@ -26,12 +26,12 @@ def main(argv=None)->int:
     try:
         if not 0<=args.temperature<=2 or not 1<=args.max_tokens<=4000:raise ValueError('temperature는 0~2, max-tokens는 1~4000이어야 합니다.')
         data=collect(repo)
-        if not data['changed']:print('변경 없음. AI API 호출 0회.');return 0
+        if not data['changed']:print('변경 없음. AI API 호출 0회. git status --short로 스테이징·작업트리 변경을 확인하세요.');return 0
         if not data['diff'].strip():print('전송 가능한 추적 파일 diff가 없습니다. 제외된 비밀 파일 또는 신규 파일 상태를 확인해주세요. AI API 호출 0회.');return 0
         if not args.send:
             print('전송 전 확인용 자료 (API 호출 0회):');print(json.dumps(data,ensure_ascii=False,indent=2));print('외부 공유가 허용된 내용인지 확인한 뒤 --send로 실행하세요.');return 0
         key=os.getenv('AI_API_KEY','')
-        if not key:raise ValueError('AI_API_KEY 환경변수를 설정해주세요.')
+        if not key:raise ValueError('AI_API_KEY 환경변수를 설정해주세요. README의 키 설정 및 드라이런 안내를 확인하세요.')
         for attempt in range(2):
             calls+=1
             text=request_draft(data,key=key,model=args.model,temperature=args.temperature,max_tokens=args.max_tokens,endpoint=args.endpoint,command=command)
