@@ -1,0 +1,26 @@
+미션 3-3 | 실제 Gemini API 실행
+합성 예제 저장소 사용. AWS 미사용. 키 미기록.
+모델: gemini-3.1-flash-lite
+
+명령: commit
+AI API 호출 시도: 1회
+=== COMMIT DRAFT ===
+docs: 학습 체크리스트에 설정 안내 항목 추가
+Exit code: 0
+
+명령: pr
+AI API 호출 시도: 1회
+=== PR DRAFT ===
+학습 체크리스트에 설정 지침 확인 항목 추가
+
+## Why
+- 학습 시작 전 필수 설정 단계를 명확히 안내하기 위함입니다.
+
+## What
+- demo.txt 파일에 'Check the setup instructions before starting.' 항목을 추가했습니다.
+
+## How to Test
+- demo.txt 파일을 열어 새로운 항목이 정상적으로 추가되었는지 확인합니다.
+Exit code: 0
+실습 Git 커밋과 작업 상태 유지: True
+결과: 실제 API로 커밋 메시지와 PR 초안 생성 확인
