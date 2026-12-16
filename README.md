@@ -3,6 +3,34 @@
 강준권 · 본과정 3-3.
 Python 3.10 이상 표준 라이브러리와 설치된 Git을 사용합니다. Git 상태와 diff를 읽어 커밋 메시지·PR 초안을 출력합니다. add/commit/push와 원격 PR 생성 기능은 없습니다.
 
+## 과제 목표와 확인 위치
+
+아래는 과제에서 연습하는 내용을 구현과 실행 기록에 연결한 설명입니다. 각 항목 끝에서 평가자에게 보여줄 자료를 바로 열 수 있습니다.
+
+### 1. Git 변경을 읽어 커밋·PR 설명 초안 만들기
+
+Git 상태와 변경 내용(diff)을 읽습니다. 커밋 초안에는 변경 요약을 담고 PR 초안에는 왜 바꿨는지, 무엇을 바꿨는지, 어떻게 검증할지를 담습니다.
+
+**평가자에게 보여줄 곳**
+
+연습 저장소를 읽고 생성한 실제 커밋 초안과 PR 초안을 보여줍니다. [변경 읽기](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/git_reader.py) · [실제 API 결과](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/live-api.txt#L11-L24)
+
+### 2. 보낼 내용을 먼저 확인하기
+
+기본 실행은 전송할 내용을 미리 보여줍니다. 민감할 수 있는 값을 가리고 사용자가 전송 옵션을 준 경우에만 AI API를 호출합니다.
+
+**평가자에게 보여줄 곳**
+
+미리보기와 전송을 나누는 코드, 마스킹 자동 검사 결과를 보여줍니다. [전송 제어](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/main.py) · [마스킹 코드](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/safety.py) · [검사 결과](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/tests.txt)
+
+### 3. AI 응답을 프로그램에서 다시 검사하기
+
+AI가 돌려준 제목 길이와 본문 구조를 검사합니다. 커밋이나 PR을 실제로 등록하는 일은 별도의 Git 작업입니다.
+
+**평가자에게 보여줄 곳**
+
+실제 API 호출 수와 Git 상태가 보존된 기록을 보여줍니다. [응답 검사](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/ai_client.py) · [실행 결과](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/live-api.txt#L24-L26)
+
 ## 안전한 사용 순서
 
 ```sh
