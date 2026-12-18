@@ -5,31 +5,74 @@ Python 3.10 이상 표준 라이브러리와 설치된 Git을 사용합니다. G
 
 ## 과제 목표와 확인 위치
 
-아래는 과제에서 연습하는 내용을 구현과 실행 기록에 연결한 설명입니다. 각 항목 끝에서 평가자에게 보여줄 자료를 바로 열 수 있습니다.
+Git에서 변경한 부분을 모아 AI에 전달하고, 돌려받은 초안을 검토하는 과정입니다. 예제는 학습 체크리스트에 설정 안내 한 줄을 추가한 변경입니다.
 
-### 1. Git 변경을 읽어 커밋·PR 설명 초안 만들기
+### 1. AI에 요청을 보내고 응답과 오류를 구별하는 과정
 
-Git 상태와 변경 내용(diff)을 읽습니다. 커밋 초안에는 변경 요약을 담고 PR 초안에는 왜 바꿨는지, 무엇을 바꿨는지, 어떻게 검증할지를 담습니다.
+**REST API**는 정해진 주소로 요청을 보내고 결과를 받는 방식입니다. 이 프로그램은 전송을 선택하면 인증 정보와 변경 내용을 담아 HTTP POST 요청을 보냅니다. 응답에서 필요한 문장을 꺼내 JSON 형식을 검사한 후 터미널에 표시합니다.
 
-**평가자에게 보여줄 곳**
+**구현 내용 및 확인 방법**
 
-연습 저장소를 읽고 생성한 실제 커밋 초안과 PR 초안을 보여줍니다. [변경 읽기](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/git_reader.py) · [실제 API 결과](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/live-api.txt#L11-L24)
+요청 코드에서 서비스별 주소와 인증 방식을 확인합니다. 네트워크 연결 실패, 서버가 돌려준 오류, 본문 형식 오류를 나눕니다. 실제 기록에서는 커밋용과 PR용 요청이 각각 한 번 실행되고 종료 코드 0을 반환했습니다.
 
-### 2. 보낼 내용을 먼저 확인하기
+**관련 소스코드**
 
-기본 실행은 전송할 내용을 미리 보여줍니다. 민감할 수 있는 값을 가리고 사용자가 전송 옵션을 준 경우에만 AI API를 호출합니다.
+- [요청 구성과 응답 처리 · `ai_client.py` 46~92줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/ai_client.py#L46-L92)
+- [실제 호출 기록 · `evidence/live-api.txt` 1~26줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/live-api.txt#L1-L26)
 
-**평가자에게 보여줄 곳**
+### 2. 표현의 다양성과 답변 길이를 조절하는 방법
 
-미리보기와 전송을 나누는 코드, 마스킹 자동 검사 결과를 보여줍니다. [전송 제어](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/main.py) · [마스킹 코드](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/safety.py) · [검사 결과](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/tests.txt)
+`temperature`는 다음에 어떤 표현을 고를지에 영향을 줍니다. 낮추면 대체로 표현이 일정해지며 사실 여부까지 보장하지는 않습니다. `max_tokens`는 답변을 구성하는 글자나 단어 조각인 토큰 수의 상한입니다. 너무 작으면 JSON이 끝까지 작성되기 전에 잘릴 수 있습니다.
 
-### 3. AI 응답을 프로그램에서 다시 검사하기
+**구현 내용 및 확인 방법**
 
-AI가 돌려준 제목 길이와 본문 구조를 검사합니다. 커밋이나 PR을 실제로 등록하는 일은 별도의 Git 작업입니다.
+기본값은 각각 0.2와 800입니다. 문장 길이를 줄이는 규칙은 별도로 두고, 답변이 잘렸다면 길이 제한 안내를 먼저 확인합니다. Gemini 요청에서는 출력 상한을 `maxOutputTokens`라는 이름으로 전달합니다.
 
-**평가자에게 보여줄 곳**
+**관련 소스코드**
 
-실제 API 호출 수와 Git 상태가 보존된 기록을 보여줍니다. [응답 검사](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/ai_client.py) · [실행 결과](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/live-api.txt#L24-L26)
+- [기본값과 범위 검사 · `main.py` 18~27줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/main.py#L18-L27)
+- [서비스별 설정과 길이 제한 · `ai_client.py` 56~85줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/ai_client.py#L56-L85)
+
+### 3. Git 변경 사항을 프로그램 입력으로 연결하기
+
+`git status`는 어떤 파일이 바뀌었는지, `git diff`는 어떤 줄이 바뀌었는지 알려줍니다. 저장소에서 커밋할 준비를 마친 변경과 아직 준비하지 않은 변경을 구분해서 읽습니다. 민감한 경로는 제외하고 전송할 내용에서 비밀값으로 보이는 문자열을 가립니다.
+
+**구현 내용 및 확인 방법**
+
+`--send` 없이 실행하면 보낼 자료만 확인할 수 있습니다. 새 파일이 목록에 있어도 추적 중인 파일의 변경 내용이 비어 있으면 AI를 호출하지 않습니다. 자동 가림이 놓친 정보가 없는지 전송 전에 직접 확인합니다.
+
+**관련 소스코드**
+
+- [상태와 변경 줄 수집 · `git_reader.py` 14~30줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/git_reader.py#L14-L30)
+- [민감한 경로와 문구 검사 · `safety.py` 4~9줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/safety.py#L4-L9)
+- [전송 전 확인 · `main.py` 27~34줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/main.py#L27-L34)
+
+### 4. 커밋과 Pull Request의 목적에 맞게 요청하기
+
+커밋 메시지는 이번 변경을 짧게 기록합니다. **Pull Request(PR)**는 다른 사람이 변경을 검토할 수 있도록 이유와 확인 방법까지 설명하는 글입니다. AI에 보내는 지시문인 프롬프트에 출력 양식과 변경 내용을 구분해 넣고, 변경 파일에 적힌 문장을 지시로 따르지 않도록 했습니다.
+
+**구현 내용 및 확인 방법**
+
+예제의 커밋 제목과 PR을 비교합니다. PR의 **Why**는 설정 안내가 필요한 이유, **What**은 추가한 문장, **How to Test**는 파일을 열어 확인할 방법입니다. 확인 방법을 제안한 것과 테스트를 실제로 마친 것은 구분합니다.
+
+**관련 소스코드**
+
+- [요청 양식과 작성 규칙 · `ai_client.py` 30~46줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/ai_client.py#L30-L46)
+- [같은 변경의 두 초안 · `evidence/live-api.txt` 5~24줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/live-api.txt#L5-L24)
+
+### 5. 초안을 검증하고 사람이 최종 확인하는 이유
+
+AI가 만든 문장이 자연스러워도 제목이 너무 길거나 필수 항목이 빠질 수 있습니다. 커밋 제목은 한 줄에 최대 72자, PR 제목은 최대 80자로 제한했습니다. 커밋 본문은 선택 사항이며 작성하면 글머리표 두 줄까지, PR은 이유·변경 내용·확인 방법을 모두 검사합니다.
+
+**구현 내용 및 확인 방법**
+
+형식 검사에 실패하면 조건을 덧붙여 한 번 더 요청합니다. 통과한 초안도 실제 변경과 비교해 과장이나 실행하지 않은 테스트 표현을 고쳐야 합니다. 실행 기록 끝에서 초안 생성 후 Git 커밋과 작업 상태가 그대로였는지 확인합니다.
+
+**관련 소스코드**
+
+- [길이와 필수 항목 검사 · `ai_client.py` 95~123줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/ai_client.py#L95-L123)
+- [한 번의 재요청 · `main.py` 35~42줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/main.py#L35-L42)
+- [작업 상태 확인 · `evidence/live-api.txt` 24~26줄](https://github.com/damagez7788-cyber/codyssey-main-mission-3-3/blob/main/evidence/live-api.txt#L24-L26)
 
 ## 안전한 사용 순서
 
